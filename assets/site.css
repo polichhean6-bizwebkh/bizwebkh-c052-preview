@@ -1387,7 +1387,7 @@ body:not(.km) .jn-aside h2{font-family:Arial,Helvetica,sans-serif;font-weight:70
 .n3-meta{margin:0 0 4px;font:600 13px/1.5 var(--arial);letter-spacing:.08em;text-transform:uppercase;color:var(--gold-t)}
 body.km .n3-meta{font-family:var(--khmer);letter-spacing:0;text-transform:none;font-size:14px}
 .n3-card--news p:not(.n3-meta){margin:0 0 18px}
-.n3-card--news h3{margin:6px 0 14px}
+.n3-card--news h3{margin:6px 0 14px;text-decoration:none}
 
 /* preview bundle: photo credits (footer) */
 .credits{max-width:1640px;margin:18px auto 0;color:#b5ad98;font-size:13px}.credits summary{cursor:pointer;color:#e3c887;display:inline-block;padding:6px 0}.credits summary:focus-visible{outline:3px solid #c9a24d;outline-offset:3px}.credits p{margin:6px 0 8px;color:#b5ad98;max-width:none}.credits ul{margin:0;padding:0;list-style:none;columns:3 280px;column-gap:28px}.credits li{padding:2px 0;break-inside:avoid;color:#cfc6b0}.credits .cr-id{color:#8d856f}
