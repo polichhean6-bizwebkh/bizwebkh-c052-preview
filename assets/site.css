@@ -1175,6 +1175,10 @@ body:not(.km) .band--testi .band-left h2{text-wrap:balance}
 body:not(.km) .band-testi p{font-family:Arial,Helvetica,sans-serif}
 .band-testi .testi-q{margin-top:14px}
 .band-testi .testi-h{margin-bottom:6px}
+/* Client feedback #27/#27B: the Testimonials heading uses exactly the footer "Write to Us" heading typography (same family, size, weight, line height, letter spacing and colour #fff3bf as .ft5-h; centring unchanged). */
+.band-testi p.testi-h{font:700 clamp(22px,1.9vw,27px)/1.2 var(--arial);letter-spacing:0;text-transform:none;color:#fff3bf}
+body:not(.km) .band-testi p.testi-h{font-family:var(--arial)}
+body.km .band-testi p.testi-h{font-family:var(--khmer);font-size:clamp(20px,1.7vw,25px);font-weight:600;line-height:1.4}
 @media(max-width:860px){.band--testi .band-in--testi{grid-template-columns:1fr;gap:36px}.band--testi .band-left .button{width:100%}}
 
 /* ===== Client feedback #16: Global Destination introduction, supplied "Top 10 Global Destinations" map (landscape 4:3) replaces the portrait resort photo; shown whole at its natural ratio (no cropping), image column a little wider than the text, centred vertically; stacks below 1100px so the country names stay readable ===== */
@@ -1294,15 +1298,96 @@ body:not(.km) .tpd-main :is(h2,h3),body:not(.km) .tpd-aside h3{font-family:Arial
 
 /* ===== Client feedback #20C: decorative golden-yellow right-pointing arrow across the boundary between the two client images (positioned against the image container; not interactive). ===== */
 .tp-journey-imgs{position:relative}
-.tp-journey-arrow{position:absolute;z-index:2;left:calc((100% - clamp(14px,2vw,28px)) * .6 + clamp(14px,2vw,28px) / 2);top:16.5%;width:130px;height:auto;aspect-ratio:140/44;transform:translate(-56%,-50%);pointer-events:none;overflow:visible;fill:url(#tpj-gold);stroke:#0a0908;stroke-width:1.6;stroke-linejoin:round;filter:drop-shadow(0 1px 3px rgba(0,0,0,.45))}
-@media(max-width:1100px){.tp-journey-arrow{width:110px}}
-@media(max-width:700px){.tp-journey-arrow{width:70px;stroke-width:2.2}}
-@media(max-width:360px){.tp-journey-arrow{width:65px}}
 
 /* ===== Client feedback #22: eight country cards (photo, country name, the client's contact sentence; no duration, price or description). ===== */
 .tp-contact{color:var(--muted);font-size:15px;line-height:1.5}
 /* Feedback #23: between 701px and 765px the enlarged English slogan is wider than its column; let it wrap there instead of overflowing. */
 @media(min-width:701px) and (max-width:765px){body:not(.km) .ft5 .ft5-brandcell .foot-slogan.ft5-slogan{white-space:normal}}
+/* Feedback #24: on the narrowest phones the longer client licence line (MOT) would wrap and split the Khmer suffix onto its own line; use a slightly smaller size so each licence stays on one line. */
+@media(max-width:360px){.ft5-lic{font-size:14px}body.km .ft5-lic{font-size:13.5px}}
+
+/* ===== Client feedback #28: Global Destination heading, subtitle and introduction combined into one section. Same dark (forest) background and gold rule as the title band, so there is no seam or extra gap: heading + subtitle on top, then paragraphs (left) and the Top 10 map (right); stacks below 1100px. Text keeps its approved wording; paragraphs use the cream/soft-cream text colours of the dark bands. ===== */
+.gd-intro{padding:clamp(40px,5vw,76px) var(--gut) clamp(44px,5.5vw,84px)}
+.gd-intro .gd-intro-body .lead{color:#fbf6ea}
+.gd-intro .gd-intro-body p{color:#d8d0bd}
+.gd-intro .gd-intro-body .lead{color:#fbf6ea}
+
+/* Client feedback #29: the Top 10 map in the combined Global Destination introduction is displayed a bit smaller (same 4:3 ratio, whole poster, tap-to-enlarge unchanged): about 600px wide at desktop (was about 696px), at most 760px when stacked on tablet (was full width, 922px at 1024px); phones unchanged so the country names stay readable. */
+
+/* Client feedback #29B: Global Destination top section is a two-column grid from the very top: left = heading, subtitle and the two paragraphs; right = the Top 10 map, whose top edge now sits level with the top of the heading (it used to start below the subtitle) and which is a bit larger than before (about 700px wide at 1440, was 600px). Below 1100px it stacks as before (heading, subtitle, paragraphs, map, map capped at 760px) so the country names stay readable. */
+.gd-intro .gd-intro-grid{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(28px,4.5vw,72px);align-items:start}
+.gd-intro .gd-intro-copy{min-width:0}
+.gd-intro .gd-intro-copy .mast-lead{margin-bottom:clamp(26px,3.4vw,48px)}
+.gd-intro .gd-intro-body p:last-child{margin-bottom:0}
+.gd-intro .intro-img--map{width:100%;max-width:760px;justify-self:end;margin-top:clamp(4px,.8vw,14px)}
+@media(max-width:1100px){.gd-intro .gd-intro-grid{grid-template-columns:1fr;gap:clamp(26px,4vw,40px)}.gd-intro .intro-img--map{justify-self:start;margin-top:0;max-width:760px}}
+@media(max-width:600px){.gd-intro .intro-img--map{max-width:none}}
+
+/* ===== Client feedback #30: the Tour Packages journey block (text panel + two client images) is ONE framed section: a single black panel with a fine gold edge holds the text and both images (equal height, same inner margin), and a slim golden pointing hand sits in the channel between image 1 and image 2 (replaces the arrow of #20C). Images are not cropped or resized beyond their layout width; stacking below 860px keeps the two images side by side under the text. ===== */
+.tp-journey-in{max-width:1200px;background:#0a0908;border:1px solid rgba(201,162,77,.5);padding:clamp(14px,1.8vw,22px);gap:clamp(10px,1.2vw,16px);grid-template-columns:minmax(0,.95fr) minmax(0,1fr) clamp(60px,6vw,80px) minmax(0,.6667fr);align-items:stretch}
+.tp-journey-imgs{display:contents}
+.tp-journey-text{background:transparent;padding:clamp(14px,2vw,30px) clamp(10px,1.6vw,24px)}
+.tp-journey-in .tp-j-zoom img{aspect-ratio:auto}
+.tp-journey-in .tp-j-zoom:first-of-type img{aspect-ratio:1/1}
+.tp-journey-in .tp-j-zoom:last-of-type img{aspect-ratio:2/3}
+.tp-journey-finger{align-self:center;justify-self:center;width:calc(100% + 16px);max-width:none;height:auto;aspect-ratio:140/90;overflow:visible;filter:drop-shadow(0 1px 2px rgba(0,0,0,.6));pointer-events:none}
+@media(max-width:860px){
+ .tp-journey-in{grid-template-columns:minmax(0,1fr) clamp(40px,7vw,56px) minmax(0,.6667fr)}
+ .tp-journey-text{grid-column:1/-1;padding:clamp(10px,2vw,18px) clamp(8px,1.6vw,14px) clamp(14px,2vw,20px)}
+ .tp-journey-finger{margin-top:0}
+}
+@media(max-width:600px){
+ .tp-journey-in{grid-template-columns:minmax(0,1fr) 0 minmax(0,.6667fr);gap:8px;padding:12px}
+ .tp-journey-finger{width:58px;max-width:none;justify-self:center;margin-left:-29px;margin-right:-29px;margin-top:0;position:relative;z-index:2}
+}
+
+/* Feedback #30B: refined pointing hand (140x90 viewBox, champagne-to-antique-gold gradient, fine outline); about 20% larger than the #30 icon, centred in the same channel (overhangs the image edges by 8px at most, never over the picture content). Section layout unchanged. */
+
+/* ===== Client feedback #31: News & Journal rebuilt from Demo B (three-column article cards, article pages, closing band) in the current black / cream / gold design ===== */
+.mast--journal .eyebrow-s{color:var(--gold-l);margin:0 0 10px}
+.mast--journal h1{margin-bottom:14px}
+.jn-grid{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,2.2vw,32px);align-items:stretch}
+.jn-card{background:var(--paper);border:1px solid var(--line);border-top:2px solid var(--gold);display:flex;flex-direction:column;min-width:0}
+.jn-img{display:block;aspect-ratio:4/3;overflow:hidden;background:#0a0908}
+.jn-img img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.jn-card:hover .jn-img img{transform:scale(1.04)}
+.jn-body{display:flex;flex-direction:column;gap:10px;padding:22px 24px 26px;flex:1}
+.jn-meta{margin:0;font-size:12.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--gold-t)}
+body.km .jn-meta{letter-spacing:0;text-transform:none;font-size:14.5px}
+.jn-title{margin:0;font-size:clamp(21px,1.8vw,26px);line-height:1.25}
+body:not(.km) .jn-title{font-family:Arial,Helvetica,sans-serif;font-weight:700}
+.jn-title a{color:#0a0908}
+.jn-title a:hover{color:var(--gold-t)}
+.jn-desc{margin:0;color:var(--muted)}
+.jn-more{margin-top:auto;padding-top:8px;align-self:flex-start}
+@media(max-width:900px){.jn-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){.jn-grid{grid-template-columns:1fr}}
+.jn-detail{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,.8fr);gap:clamp(28px,5vw,72px);align-items:start}
+.jn-article{min-width:0}
+.jn-photo{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;border-top:2px solid var(--gold);margin-bottom:clamp(22px,3vw,36px)}
+.jn-prose p{margin:0 0 1.1em;font-size:clamp(17px,1.35vw,19px);line-height:1.75}
+.jn-pub{margin:26px 0 0;font-size:14px;color:var(--muted);border-top:1px solid var(--line);padding-top:14px}
+.jn-back{display:inline-block;margin-top:18px}
+.jn-aside{background:#0a0908;color:#fbf6ea;border:1px solid rgba(201,162,77,.5);padding:clamp(22px,2.6vw,34px);display:flex;flex-direction:column;gap:14px;position:sticky;top:110px}
+.jn-aside .eyebrow-s{margin:0;color:var(--gold-l)}
+.jn-aside h2{margin:0;color:#fbf6ea;font-size:clamp(22px,2vw,28px);line-height:1.25}
+body:not(.km) .jn-aside h2{font-family:Arial,Helvetica,sans-serif;font-weight:700}
+.jn-aside p{margin:0;color:#e9e1cf}
+.jn-aside .button{align-self:flex-start}
+.jn-faq{color:var(--gold-l);border-bottom:1px solid rgba(241,220,156,.4);align-self:flex-start}
+@media(max-width:900px){.jn-detail{grid-template-columns:1fr}.jn-aside{position:static}}
+
+/* Feedback #31B: the duplicate "Travel journal" eyebrow is removed from the journal hero (breadcrumb, heading and subtitle unchanged). Internal six-card layout demonstration (C052_JOURNAL_LAYOUT_PREVIEW, never in a public build): clearly marked, non-clickable duplicates of the three real cards. */
+.mast--journal .crumb{margin:0 0 18px}
+.jn-img{position:relative}
+.jn-previewtag{position:absolute;left:12px;top:12px;z-index:2;background:#0a0908;color:#f1dc9c;border:1px solid #c9a24d;padding:5px 10px;font:700 12px/1.2 Arial,Helvetica,sans-serif;letter-spacing:.12em;text-transform:uppercase}
+.jn-card--preview{border-top-style:dashed}
+
+/* Feedback #32: Home Breaking News article cards (same two-column card; metadata line in place of the empty mark) */
+.n3-meta{margin:0 0 4px;font:600 13px/1.5 var(--arial);letter-spacing:.08em;text-transform:uppercase;color:var(--gold-t)}
+body.km .n3-meta{font-family:var(--khmer);letter-spacing:0;text-transform:none;font-size:14px}
+.n3-card--news p:not(.n3-meta){margin:0 0 18px}
+.n3-card--news h3{margin:6px 0 14px}
 
 /* preview bundle: photo credits (footer) */
 .credits{max-width:1640px;margin:18px auto 0;color:#b5ad98;font-size:13px}.credits summary{cursor:pointer;color:#e3c887;display:inline-block;padding:6px 0}.credits summary:focus-visible{outline:3px solid #c9a24d;outline-offset:3px}.credits p{margin:6px 0 8px;color:#b5ad98;max-width:none}.credits ul{margin:0;padding:0;list-style:none;columns:3 280px;column-gap:28px}.credits li{padding:2px 0;break-inside:avoid;color:#cfc6b0}.credits .cr-id{color:#8d856f}
