@@ -1395,12 +1395,15 @@ body.km .tp-journey--v2 .tpj-sub{font-family:Arial,'Liberation Sans',Helvetica,s
 .jn-card{container-type:inline-size}
 @container (max-width:350px){body:not(.km) .jn-meta{letter-spacing:.09em}}
 @container (max-width:300px){body:not(.km) .jn-meta{letter-spacing:.055em}}
-@container (max-width:275px){body:not(.km) .jn-meta{letter-spacing:.015em}}
+@container (max-width:279px){body:not(.km) .jn-meta{letter-spacing:.015em}}
+@container (max-width:263px){body:not(.km) .jn-meta{letter-spacing:0}}
+@container (max-width:258px){body:not(.km) .jn-meta{letter-spacing:-.01em}}
 /* Feedback #37: Home article cards use the same shared 'Upon request' label; in narrow cards the letter spacing of the whole meta line tightens so it stays on one line. */
 .n3-card--news{container-type:inline-size}
 @container (max-width:330px){body:not(.km) .n3-meta{letter-spacing:.05em}}
 @container (max-width:290px){body:not(.km) .n3-meta{letter-spacing:.035em}}
-@container (max-width:250px){body:not(.km) .n3-meta{letter-spacing:.01em}}
+@container (max-width:251px){body:not(.km) .n3-meta{letter-spacing:.01em}}
+@container (max-width:241px){body:not(.km) .n3-meta{letter-spacing:-.025em}}
 
 /* Phase 4B production profile: Contact page without the disabled demo form = one column, same details block. */
 .contact-grid--noform{grid-template-columns:minmax(0,640px)}
